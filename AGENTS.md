@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Bilingual text uses `useT()` from src/lib/i18n.tsx: `t(en, ta)`; language saved in localStorage. Why: one switch for whole site.
+- Page width uses the `container-site` utility in src/styles.css. Why: consistent, wide-but-tidy margins.
+- Contact form opens wa.me with a template from `whatsAppUrl` in src/lib/lab.ts (no backend). Why: owner wants enquiries straight in WhatsApp.
+- Prices live in src/lib/prices.ts.
