@@ -1,2 +1,2 @@
 # Current tasks
-- No open tasks. Welcome-page improvements, greeting tests, language persistence, and desktop/mobile checks are complete.
+- No open tasks. Separate arrival screen, asset preloading, main-page expansion and desktop/mobile verification are complete.

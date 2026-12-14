@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, ArrowRight, Clock, Droplets, Home, MapPin, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import logo from "@/assets/logo.png.asset.json";
-import { LangToggle } from "@/components/SiteHeader";
-import { TimeGreeting } from "@/components/TimeGreeting";
+import machines from "@/assets/machines.jpg.asset.json";
+import doctor from "@/assets/doctor.jpg.asset.json";
 import { LAB } from "@/lib/lab";
 import { useT } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
@@ -25,7 +25,6 @@ function Index() {
       <section className="relative overflow-hidden" style={{ backgroundImage: "var(--gradient-hero)" }}>
         <div className="container-site grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div className="min-w-0">
-            <TimeGreeting />
             <p className="mt-5 text-sm font-bold tracking-wide text-primary">{t("WELCOME TO MUKKONAM LABS", "முக்கோணம் லேப்ஸ் உங்களை வரவேற்கிறது")}</p>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-primary-deep sm:text-5xl lg:text-6xl">
               {t("Your health, our responsibility.", "உங்கள் ஆரோக்கியம், எங்கள் பொறுப்பு.")}
@@ -47,15 +46,39 @@ function Index() {
           </div>
           <div className="mx-auto w-full max-w-lg overflow-hidden rounded-3xl border bg-card shadow-[var(--shadow-soft)]">
             <div className="p-6 sm:p-8">
-              <img src={logo.url} alt="Mukkonam Labs" className="mx-auto aspect-square w-full max-w-64 object-contain" fetchPriority="high" />
+              <img src={logo.url} alt="Mukkonam Labs" width={256} height={256} className="mx-auto aspect-square w-full max-w-64 object-contain" fetchPriority="high" />
               <p className="mt-4 flex items-center justify-center gap-2 text-center font-semibold text-primary-deep"><MapPin aria-hidden="true" className="h-4 w-4 shrink-0" />{t(LAB.addressEn, LAB.addressTa)}</p>
             </div>
-            <div className="border-t bg-secondary/50 p-6">
-              <p className="font-bold text-primary-deep">{t("Feel at home. Choose your language.", "உங்கள் மொழியில் அறிந்து கொள்ளுங்கள்.")}</p>
-              <div className="mt-3"><LangToggle /></div>
-              <p className="mt-3 text-sm text-muted-foreground">{t("Your choice applies to every page and is remembered for your next visit.", "உங்கள் மொழித் தேர்வு எல்லா பக்கங்களுக்கும் பொருந்தும்; அடுத்த வருகைக்கும் நினைவில் இருக்கும்.")}</p>
-            </div>
           </div>
+        </div>
+      </section>
+      <section className="container-site mt-16 grid gap-8 md:grid-cols-2">
+        <div className="rounded-3xl border bg-card p-6 sm:p-8">
+          <h2 className="text-3xl font-bold text-primary-deep">{t("What we do", "நாங்கள் என்ன செய்கிறோம்")}</h2>
+          <p className="mt-4 text-muted-foreground">{t("We provide blood and urine testing, individual diagnostic tests and health-check packages to help you and your doctor understand your health.", "உங்கள் ஆரோக்கியத்தை நீங்களும் உங்கள் மருத்துவரும் அறிந்து கொள்ள இரத்தம், சிறுநீர் மற்றும் தனிப்பட்ட பரிசோதனைகளையும் உடல்நலப் பேக்கேஜ்களையும் வழங்குகிறோம்.")}</p>
+          <ul className="mt-5 space-y-3">
+            {[t("Blood counts and CRP testing", "இரத்த அணு எண்ணிக்கை மற்றும் CRP பரிசோதனை"), t("Sugar, kidney, liver, lipid and thyroid profiles", "சர்க்கரை, சிறுநீரகம், கல்லீரல், கொழுப்பு மற்றும் தைராய்டு பரிசோதனைகள்"), t("Health packages and home sample collection", "உடல்நலப் பேக்கேஜ்கள் மற்றும் வீட்டிலேயே மாதிரி சேகரிப்பு")].map((service) => <li key={service} className="flex gap-3"><ShieldCheck aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-primary" />{service}</li>)}
+          </ul>
+        </div>
+        <div className="rounded-3xl bg-primary-deep p-6 text-primary-foreground sm:p-8">
+          <h2 className="text-3xl font-bold">{t("Our goal", "எங்கள் நோக்கம்")}</h2>
+          <p className="mt-4 text-lg">{t("To support better health through dependable testing, clear information and caring service for our Mukkonam community.", "நம்பகமான பரிசோதனைகள், தெளிவான தகவல்கள் மற்றும் அக்கறையான சேவை மூலம் முக்கோணம் மக்களின் ஆரோக்கியத்திற்கு உதவுவதே எங்கள் நோக்கம்.")}</p>
+          <p className="mt-5 opacity-85">{t("We aim to make choosing a test, checking its price and arranging a visit simple. Your doctor can help interpret results and guide the next steps.", "பரிசோதனையைத் தேர்வு செய்வது, கட்டணத்தை அறிவது மற்றும் வருகையைப் பதிவு செய்வதை எளிதாக்க விரும்புகிறோம். முடிவுகளைப் புரிந்து கொள்ளவும் அடுத்த நடவடிக்கைகளை அறியவும் உங்கள் மருத்துவரை அணுகுங்கள்.")}</p>
+        </div>
+      </section>
+      <section className="container-site mt-16 grid items-start gap-8 lg:grid-cols-2">
+        <div>
+          <h2 className="text-3xl font-bold text-primary-deep">{t("Inside our laboratory", "எங்கள் ஆய்வகத்தில்")}</h2>
+          <p className="mt-4 text-muted-foreground">{t("See the laboratory equipment used for sample preparation and diagnostic testing.", "மாதிரி தயாரிப்பு மற்றும் பரிசோதனைகளுக்குப் பயன்படுத்தப்படும் எங்கள் ஆய்வக இயந்திரங்களைக் காணுங்கள்.")}</p>
+          <img src={machines.url} alt={t("List of laboratory machines", "ஆய்வக இயந்திரங்களின் பட்டியல்")} width={1200} height={1600} loading="lazy" className="mt-6 w-full rounded-2xl border" />
+        </div>
+        <div className="rounded-3xl border bg-card p-6 sm:p-8">
+          <img src={doctor.url} alt="R. Yaswin Prasath" width={1440} height={1920} loading="lazy" className="mx-auto aspect-[3/4] w-full max-w-64 rounded-2xl object-cover" />
+          <p className="mt-6 text-sm font-bold text-primary">{t("OUR LABORATORY HEAD", "எங்கள் ஆய்வகத் தலைவர்")}</p>
+          <h2 className="mt-2 text-2xl font-bold text-primary-deep">R. Yaswin Prasath</h2>
+          <p className="mt-2 font-semibold">DPT, DMLT</p>
+          <p className="mt-4 text-muted-foreground">{t("Our laboratory is led by R. Yaswin Prasath. Contact our team for help choosing a package, preparing for a test or arranging sample collection.", "R. யஸ்வின் பிரசாத் அவர்களின் தலைமையில் எங்கள் ஆய்வகம் இயங்குகிறது. பேக்கேஜ் தேர்வு, பரிசோதனைக்கான தயாரிப்பு மற்றும் மாதிரி சேகரிப்பு தொடர்பான உதவிக்கு எங்களைத் தொடர்பு கொள்ளுங்கள்.")}</p>
+          <Link to="/contact" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">{t("Contact our team", "எங்களைத் தொடர்பு கொள்ள")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
         </div>
       </section>
       <section className="container-site mt-16" aria-labelledby="systems-title">

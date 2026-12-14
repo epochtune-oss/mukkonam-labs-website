@@ -4,6 +4,7 @@ import { useState } from "react";
 import logo from "@/assets/logo.png.asset.json";
 import { LAB, telHref } from "@/lib/lab";
 import { useLang, useT } from "@/lib/i18n";
+import { useArrivalScreen } from "./ArrivalScreen";
 
 export function LangToggle() {
   const { lang, setLang } = useLang();
@@ -26,6 +27,7 @@ export function LangToggle() {
 
 export function SiteHeader() {
   const t = useT();
+  const showArrival = useArrivalScreen();
   const [open, setOpen] = useState(false);
   const links = [
     { to: "/", label: t("Welcome", "வரவேற்பு") },
@@ -51,7 +53,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <div className="hidden sm:block"><LangToggle /></div>
+          <button type="button" onClick={showArrival} className="rounded-full border px-3 py-2 text-sm font-semibold">{t("Language", "மொழி")}</button>
           <a href={telHref(LAB.phones[1] ?? "")} className="hidden items-center gap-2 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground md:inline-flex">
             <Phone className="h-4 w-4" /> {t("Call", "அழைக்க")}
           </a>
@@ -68,7 +70,6 @@ export function SiteHeader() {
                 {l.label}
               </Link>
             ))}
-            <div className="pt-2 sm:hidden"><LangToggle /></div>
           </nav>
         </div>
       )}
