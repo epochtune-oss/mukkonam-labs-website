@@ -1,2 +1,2 @@
 # Current tasks
-- No open tasks. Separate arrival screen, asset preloading, main-page expansion and desktop/mobile verification are complete.
+- No open tasks. Supplied Google reviews, rating, listing description, address, closing-time and Instagram details are added and checked on desktop/mobile.

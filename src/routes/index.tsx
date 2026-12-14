@@ -6,6 +6,7 @@ import doctor from "@/assets/doctor.jpg.asset.json";
 import { LAB } from "@/lib/lab";
 import { useT } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
+import { GoogleReviews } from "@/components/GoogleReviews";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("Mukkonam Labs – Welcome | முக்கோணம் லேப்ஸ்", "Welcome to Mukkonam Labs, a fully automated diagnostic laboratory in Mukkonam. Health packages from ₹550."),
@@ -126,6 +127,7 @@ function Index() {
           </Link>
         ))}
       </section>
+      <GoogleReviews />
     </>
   );
 }

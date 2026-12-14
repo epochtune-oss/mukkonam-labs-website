@@ -6,10 +6,11 @@ import { LAB, telHref, whatsAppUrl } from "@/lib/lab";
 import { useT } from "@/lib/i18n";
 import { PACKAGES } from "@/lib/prices";
 import { pageHead } from "@/lib/seo";
+import { GOOGLE_LISTING } from "@/lib/google-listing";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ service: z.string().optional() }),
-  head: () => pageHead("Contact & Directions | Mukkonam Labs", "Call 90259 17423, 98423 86473 or 97919 59533, book on WhatsApp, or get directions to Mukkonam Labs, Balaji Complex, Mukkonam."),
+  head: () => pageHead("Contact & Directions | Mukkonam Labs", `Call 90259 17423, 98423 86473 or 97919 59533, book on WhatsApp, or get directions to Mukkonam Labs, ${LAB.addressEn}.`),
   component: Contact,
 });
 
@@ -62,6 +63,12 @@ function Contact() {
           </div>
           <div className="rounded-3xl border bg-card p-6">
             <h2 className="flex items-center gap-2 text-xl font-bold"><MapPin className="h-5 w-5 text-primary" /> {t(LAB.addressEn, LAB.addressTa)}</h2>
+            <p lang="en" className="mt-4 font-semibold">{GOOGLE_LISTING.category}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{t("Google listing hours", "Google பட்டியலில் நேரம்")}: <span lang="en">{GOOGLE_LISTING.hours}</span></p>
+            <p className="mt-1 text-xs text-muted-foreground">{t("Opening time not shown. Call to confirm before visiting.", "திறக்கும் நேரம் குறிப்பிடப்படவில்லை. வருகைக்கு முன் அழைத்து உறுதிப்படுத்துங்கள்.")}</p>
+            <a href="https://www.instagram.com/mukkonam_labs/" target="_blank" rel="noreferrer" className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">Instagram: {GOOGLE_LISTING.instagram}</a>
+            <p className="mt-1 text-sm text-muted-foreground">{t("Home blood sample collection at your doorstep.", "உங்கள் வீட்டிலேயே இரத்த மாதிரி சேகரிப்பு.")}</p>
+            <p className="mt-3 text-xs text-muted-foreground">{t("Listing details supplied on December 14, 2026; check Google for updates.", "டிசம்பர் 14, 2026 அன்று வழங்கப்பட்ட விவரங்கள்; புதிய தகவல்களுக்கு Google-ல் பார்க்கவும்.")}</p>
             <iframe title="Map" src="https://www.google.com/maps?q=Balaji+Complex+Mukkonam&output=embed" loading="lazy" className="mt-4 h-64 w-full rounded-2xl border" />
             <a href={LAB.mapUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground">
               {t("Open directions in Google Maps", "Google Maps-ல் வழி பார்க்க")}
