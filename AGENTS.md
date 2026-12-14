@@ -34,3 +34,4 @@ use the editor.
 - Page width uses the `container-site` utility in src/styles.css. Why: consistent, wide-but-tidy margins.
 - Contact form opens wa.me with a template from `whatsAppUrl` in src/lib/lab.ts (no backend). Why: owner wants enquiries straight in WhatsApp.
 - Prices live in src/lib/prices.ts.
+- Time greetings use the pure helper in src/lib/greeting.ts; browser-local time is read after mount and on window focus. Why: avoid server/client mismatches without continuously rotating content.

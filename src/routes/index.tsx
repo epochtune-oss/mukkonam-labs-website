@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Clock, Home, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { Activity, ArrowRight, Clock, Droplets, Home, MapPin, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import logo from "@/assets/logo.png.asset.json";
+import { LangToggle } from "@/components/SiteHeader";
+import { TimeGreeting } from "@/components/TimeGreeting";
 import { LAB } from "@/lib/lab";
 import { useT } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
@@ -21,11 +23,10 @@ function Index() {
   return (
     <>
       <section className="relative overflow-hidden" style={{ backgroundImage: "var(--gradient-hero)" }}>
-        <div className="container-site grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.2fr_1fr]">
-          <div>
-            <p className="inline-flex rounded-full bg-secondary px-4 py-1.5 text-sm font-semibold text-secondary-foreground">
-              {t("Welcome · வணக்கம்", "வணக்கம் · Welcome")} 🙏
-            </p>
+        <div className="container-site grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div className="min-w-0">
+            <TimeGreeting />
+            <p className="mt-5 text-sm font-bold tracking-wide text-primary">{t("WELCOME TO MUKKONAM LABS", "முக்கோணம் லேப்ஸ் உங்களை வரவேற்கிறது")}</p>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-primary-deep sm:text-5xl lg:text-6xl">
               {t("Your health, our responsibility.", "உங்கள் ஆரோக்கியம், எங்கள் பொறுப்பு.")}
             </h1>
@@ -44,10 +45,40 @@ function Index() {
               </Link>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-md rounded-3xl bg-card p-8 shadow-[var(--shadow-soft)]">
-            <img src={logo.url} alt="Mukkonam Labs" className="mx-auto w-full max-w-xs" fetchPriority="high" />
-            <p className="mt-4 text-center font-semibold text-primary-deep">{t(LAB.addressEn, LAB.addressTa)}</p>
+          <div className="mx-auto w-full max-w-lg overflow-hidden rounded-3xl border bg-card shadow-[var(--shadow-soft)]">
+            <div className="p-6 sm:p-8">
+              <img src={logo.url} alt="Mukkonam Labs" className="mx-auto aspect-square w-full max-w-64 object-contain" fetchPriority="high" />
+              <p className="mt-4 flex items-center justify-center gap-2 text-center font-semibold text-primary-deep"><MapPin aria-hidden="true" className="h-4 w-4 shrink-0" />{t(LAB.addressEn, LAB.addressTa)}</p>
+            </div>
+            <div className="border-t bg-secondary/50 p-6">
+              <p className="font-bold text-primary-deep">{t("Feel at home. Choose your language.", "உங்கள் மொழியில் அறிந்து கொள்ளுங்கள்.")}</p>
+              <div className="mt-3"><LangToggle /></div>
+              <p className="mt-3 text-sm text-muted-foreground">{t("Your choice applies to every page and is remembered for your next visit.", "உங்கள் மொழித் தேர்வு எல்லா பக்கங்களுக்கும் பொருந்தும்; அடுத்த வருகைக்கும் நினைவில் இருக்கும்.")}</p>
+            </div>
           </div>
+        </div>
+      </section>
+      <section className="container-site mt-16" aria-labelledby="systems-title">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold text-primary">{t("THE SYSTEMS BEHIND YOUR TESTS", "உங்கள் பரிசோதனைக்கான தொழில்நுட்பம்")}</p>
+            <h2 id="systems-title" className="mt-2 text-3xl font-extrabold text-primary-deep">{t("Modern testing. Personal care.", "நவீன பரிசோதனை. அக்கறையான சேவை.")}</h2>
+            <p className="mt-3 text-muted-foreground">{t("Fully automated analyzers, led by R. Yaswin Prasath DPT, DMLT — with dedicated equipment for blood counts and CRP testing.", "R. யஸ்வின் பிரசாத் DPT, DMLT அவர்களின் தலைமையில், இரத்த அணு எண்ணிக்கை மற்றும் CRP பரிசோதனைகளுக்கான முழு தானியங்கி இயந்திரங்கள்.")}</p>
+          </div>
+          <Link to="/about" className="inline-flex items-center gap-2 font-semibold text-primary">{t("Explore our laboratory", "எங்கள் ஆய்வகத்தை அறிய")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+        </div>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {[
+            { icon: Sparkles, en: "Fully automated analyzers", ta: "முழு தானியங்கி பகுப்பாய்விகள்", den: "Automated testing systems support consistent sample analysis across our laboratory.", dta: "தானியங்கி பரிசோதனை இயந்திரங்கள் மாதிரிகளை சீரான முறையில் பகுப்பாய்வு செய்ய உதவுகின்றன." },
+            { icon: Droplets, en: "3-part haematology analyzer", ta: "3-பார்ட் இரத்த அணு பகுப்பாய்வி", den: "Blood-count testing measures red cells, white cells and platelets. A 3-part analyzer groups white blood cells into three categories.", dta: "இரத்த அணு பரிசோதனையில் சிவப்பணுக்கள், வெள்ளையணுக்கள் மற்றும் தட்டணுக்கள் அளவிடப்படுகின்றன. 3-பார்ட் இயந்திரம் வெள்ளையணுக்களை மூன்று பிரிவுகளாக வகைப்படுத்துகிறது." },
+            { icon: Activity, en: "Dedicated CRP analyzer", ta: "பிரத்தியேக CRP பகுப்பாய்வி", den: "Our own special protein analyzer measures C-reactive protein (CRP), a marker that helps doctors assess inflammation.", dta: "எங்கள் சொந்த சிறப்பு புரத பகுப்பாய்வி C-ரியாக்டிவ் புரதத்தை (CRP) அளவிடுகிறது. இது உடலில் அழற்சியை மதிப்பிட மருத்துவர்களுக்கு உதவுகிறது." },
+          ].map((system) => (
+            <article key={system.en} className="rounded-2xl border bg-card p-6">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-secondary text-primary"><system.icon aria-hidden="true" className="h-6 w-6" /></span>
+              <h3 className="mt-5 text-xl font-bold text-primary-deep">{t(system.en, system.ta)}</h3>
+              <p className="mt-3 text-muted-foreground">{t(system.den, system.dta)}</p>
+            </article>
+          ))}
         </div>
       </section>
       <section className="container-site mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
