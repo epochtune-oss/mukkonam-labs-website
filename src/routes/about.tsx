@@ -6,7 +6,7 @@ import { useT } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("About Mukkonam Labs | எங்களைப் பற்றி", "Led by R. Yaswin Prasath DPT, DMLT. Fully automated analyzers, a three-part haematology analyzer and our own special protein (CRP) analyzer."),
+  head: () => pageHead("About Our Diagnostic Lab in Udumalai | Mukkonam Labs", "Meet R. Yaswin Prasath DPT, DMLT at Mukkonam Labs, serving Udumalaipettai and Pollachi with fully automated blood testing, a 3-part analyzer and dedicated CRP equipment.", "/about"),
   component: About,
 });
 

@@ -8,7 +8,7 @@ import { PACKAGES, TESTS } from "@/lib/prices";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/pricing")({
-  head: () => pageHead("Packages & Prices | Mukkonam Labs", "Health packages from ₹550 and the full test price list at Mukkonam Labs."),
+  head: () => pageHead("Blood Test Prices & Health Packages in Udumalai | Mukkonam Labs", "Compare blood test prices and health packages from ₹550 at Mukkonam Labs, Mukkonam, Udumalaipettai. View Mini and Regular packages and arrange home sample collection.", "/pricing"),
   component: Pricing,
 });
 

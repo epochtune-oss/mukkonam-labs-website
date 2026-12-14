@@ -3,6 +3,8 @@ export const LAB = {
   nameTa: "முக்கோணம் லேப்ஸ்",
   head: "R. Yaswin Prasath",
   headQual: "DPT, DMLT",
+  hoursEn: "6:30 am–9:00 pm, every day",
+  hoursTa: "காலை 6:30–இரவு 9:00, தினமும்",
   addressEn: "Balaji Complex, Mukkonam, Udumalaipettai to Pollachi Main Rd, Udumalaipettai, Tamil Nadu 642122",
   addressTa: "Balaji Complex, Mukkonam, Udumalaipettai to Pollachi Main Rd, Udumalaipettai, Tamil Nadu 642122",
   mapUrl: "https://share.google/UfnNsKQ3QjT2BQbBu",

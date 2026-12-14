@@ -5,11 +5,14 @@ import machines from "@/assets/machines.jpg.asset.json";
 import doctor from "@/assets/doctor.jpg.asset.json";
 import { LAB } from "@/lib/lab";
 import { useT } from "@/lib/i18n";
-import { pageHead } from "@/lib/seo";
+import { localBusinessSchema, pageHead } from "@/lib/seo";
 import { GoogleReviews } from "@/components/GoogleReviews";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("Mukkonam Labs – Welcome | முக்கோணம் லேப்ஸ்", "Welcome to Mukkonam Labs, a fully automated diagnostic laboratory in Mukkonam. Health packages from ₹550."),
+  head: () => ({
+    ...pageHead("Blood Test Lab in Udumalai & Mukkonam | Mukkonam Labs", "Mukkonam Labs in Mukkonam serves Udumalaipettai (Udumalai) and Pollachi with blood tests, CRP testing, health packages from ₹550 and home sample collection. 6:30 am–9 pm.", "/"),
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusinessSchema) }],
+  }),
   component: Index,
 });
 
@@ -36,6 +39,7 @@ function Index() {
                 "முக்கோணம் லேப்ஸ்-க்கு உங்களை அன்புடன் வரவேற்கிறோம். R. யஸ்வின் பிரசாத் DPT, DMLT அவர்களின் தலைமையில், முழு தானியங்கி இயந்திரங்களுடன் துல்லியமான பரிசோதனை முடிவுகள்.",
               )}
             </p>
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 font-semibold text-primary-deep"><Clock aria-hidden="true" className="h-5 w-5 shrink-0" />{t("Opening hours", "திறந்திருக்கும் நேரம்")}: {t(LAB.hoursEn, LAB.hoursTa)}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/pricing" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-[var(--shadow-soft)]">
                 {t("See packages & prices", "பேக்கேஜ் & கட்டணங்கள்")} <ArrowRight className="h-4 w-4" />
@@ -128,6 +132,14 @@ function Index() {
         ))}
       </section>
       <GoogleReviews />
+      <section className="container-site mt-16">
+        <div className="rounded-3xl border bg-card p-6 sm:p-8">
+          <h2 className="text-3xl font-bold text-primary-deep">{t("Your local blood test lab in Mukkonam & Udumalai", "முக்கோணம் மற்றும் உடுமலையில் உங்கள் இரத்தப் பரிசோதனை ஆய்வகம்")}</h2>
+          <p className="mt-4 max-w-4xl text-muted-foreground">{t("Looking for a high-quality lab service near you in Udumalai (Udumalaipettai), Mukkonam or the Pollachi area? Mukkonam Labs provides blood testing, health packages and home blood sample collection from Balaji Complex on the Udumalaipettai to Pollachi Main Road.", "உடுமலை (உடுமலைப்பேட்டை), முக்கோணம் அல்லது பொள்ளாச்சி பகுதியில் தரமான ஆய்வக சேவையைத் தேடுகிறீர்களா? உடுமலைப்பேட்டை–பொள்ளாச்சி பிரதான சாலையில் பாலாஜி காம்ப்ளெக்ஸில் உள்ள முக்கோணம் லேப்ஸ் இரத்தப் பரிசோதனைகள், உடல்நலப் பேக்கேஜ்கள் மற்றும் வீட்டிலேயே இரத்த மாதிரி சேகரிப்பை வழங்குகிறது.")}</p>
+          <p className="mt-4 max-w-4xl text-muted-foreground">{t("When choosing the best lab for your needs, compare the tests available, prices, equipment and patient feedback. Explore our test list and Google reviews, or call us to discuss your requirements.", "உங்கள் தேவைக்கு ஏற்ற சிறந்த ஆய்வகத்தைத் தேர்வு செய்ய பரிசோதனைகள், கட்டணங்கள், இயந்திரங்கள் மற்றும் வாடிக்கையாளர் கருத்துகளை ஒப்பிடுங்கள். எங்கள் பரிசோதனைப் பட்டியலையும் Google கருத்துகளையும் பாருங்கள் அல்லது உங்கள் தேவையைப் பற்றி பேச எங்களை அழையுங்கள்.")}</p>
+          <a href={LAB.mapUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary"><MapPin aria-hidden="true" className="h-5 w-5" />{t("Find our laboratory on Google Maps", "Google Maps-ல் எங்கள் ஆய்வகத்தைக் காண")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+        </div>
+      </section>
     </>
   );
 }

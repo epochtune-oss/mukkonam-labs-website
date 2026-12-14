@@ -10,7 +10,7 @@ import { GOOGLE_LISTING } from "@/lib/google-listing";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ service: z.string().optional() }),
-  head: () => pageHead("Contact & Directions | Mukkonam Labs", `Call 90259 17423, 98423 86473 or 97919 59533, book on WhatsApp, or get directions to Mukkonam Labs, ${LAB.addressEn}.`),
+  head: () => pageHead("Contact Blood Test Lab in Mukkonam, Udumalai | Mukkonam Labs", `Visit Mukkonam Labs at ${LAB.addressEn}. Open 6:30 am–9 pm. Call 98423 86473 or book blood tests and home collection on WhatsApp.`, "/contact"),
   component: Contact,
 });
 
@@ -64,8 +64,7 @@ function Contact() {
           <div className="rounded-3xl border bg-card p-6">
             <h2 className="flex items-center gap-2 text-xl font-bold"><MapPin className="h-5 w-5 text-primary" /> {t(LAB.addressEn, LAB.addressTa)}</h2>
             <p lang="en" className="mt-4 font-semibold">{GOOGLE_LISTING.category}</p>
-            <p className="mt-3 text-sm text-muted-foreground">{t("Google listing hours", "Google பட்டியலில் நேரம்")}: <span lang="en">{GOOGLE_LISTING.hours}</span></p>
-            <p className="mt-1 text-xs text-muted-foreground">{t("Opening time not shown. Call to confirm before visiting.", "திறக்கும் நேரம் குறிப்பிடப்படவில்லை. வருகைக்கு முன் அழைத்து உறுதிப்படுத்துங்கள்.")}</p>
+            <p className="mt-3 font-semibold text-primary-deep">{t("Opening hours", "திறந்திருக்கும் நேரம்")}: {t(LAB.hoursEn, LAB.hoursTa)}</p>
             <a href="https://www.instagram.com/mukkonam_labs/" target="_blank" rel="noreferrer" className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">Instagram: {GOOGLE_LISTING.instagram}</a>
             <p className="mt-1 text-sm text-muted-foreground">{t("Home blood sample collection at your doorstep.", "உங்கள் வீட்டிலேயே இரத்த மாதிரி சேகரிப்பு.")}</p>
             <p className="mt-3 text-xs text-muted-foreground">{t("Listing details supplied on December 14, 2026; check Google for updates.", "டிசம்பர் 14, 2026 அன்று வழங்கப்பட்ட விவரங்கள்; புதிய தகவல்களுக்கு Google-ல் பார்க்கவும்.")}</p>

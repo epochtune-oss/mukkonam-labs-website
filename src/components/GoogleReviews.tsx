@@ -9,9 +9,9 @@ export function GoogleReviews() {
     <section className="container-site mt-16" aria-labelledby="google-reviews-title">
       <div className="rounded-3xl border bg-secondary/40 p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-6">
-          <div>
+          <div className="min-w-0 max-w-full">
             <p className="text-sm font-bold text-primary">{t("FROM OUR GOOGLE LISTING", "எங்கள் Google பட்டியலிலிருந்து")}</p>
-            <h2 id="google-reviews-title" className="mt-2 text-3xl font-bold text-primary-deep">{t("What our visitors say", "எங்கள் வாடிக்கையாளர்களின் கருத்துகள்")}</h2>
+            <h2 id="google-reviews-title" className="mt-2 wrap-anywhere text-3xl font-bold text-primary-deep">{t("What our visitors say", "எங்கள் வாடிக்கையாளர்களின் கருத்துகள்")}</h2>
             <p lang="en" className="mt-4 flex items-center gap-2 font-bold text-primary-deep"><Star aria-hidden="true" className="h-5 w-5 shrink-0 fill-current" />{GOOGLE_LISTING.rating}</p>
             <p className="mt-2 text-xs text-muted-foreground">{t("Listing snapshot supplied on December 14, 2026. See Google for current details.", "டிசம்பர் 14, 2026 அன்று வழங்கப்பட்ட பட்டியல் விவரங்கள். தற்போதைய தகவல்களுக்கு Google-ல் பார்க்கவும்.")}</p>
           </div>

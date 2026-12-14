@@ -37,3 +37,4 @@ use the editor.
 - Time greetings use the pure helper in src/lib/greeting.ts; browser-local time is read after mount and on window focus. Why: avoid server/client mismatches without continuously rotating content.
 - ArrivalScreen wraps the shared site within LangProvider; preload assets while visitors choose a language, then enter explicitly without a loading lock. Why: allow slow networks and assistive technology without automatic dismissal.
 - Owner-supplied Google listing copy and review excerpts live in src/lib/google-listing.ts and remain verbatim with a source link and snapshot date. Why: preserve attribution without implying live verification or inventing individual ratings.
+- Every content route uses pageHead with its own path for canonical and og:url; local business JSON-LD stays on the homepage and excludes self-serving review ratings. Why: accurate local discovery without misleading rich-result claims.
